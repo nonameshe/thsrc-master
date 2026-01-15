@@ -3,7 +3,7 @@ var viceProc = 'CLICK_INPUT_FIELD';
 async function GameMain() {
     var localStorageValues = await getLocalStorageValues([
         'programDate', 'programTime', 'programBackDate', 'programBackTime', 'programOnOff', 'timeDiff', 'startTimeCbx', 'startTime', 'timeTrainNumSelectVal', 'typesoftripSelectVal', 'trainGroupSelectVal', 'seatGroupSelectVal',
-        'selectStartStationVal', 'selectDestinationStationVal', 'carNum', 'carBackNum', 'idNo', 'phoneNum', 'emailAddr']);
+        'selectStartStationVal', 'selectDestinationStationVal', 'carNum', 'carBackNum', 'idNo', 'phoneNum', 'emailAddr', 'ticketNumberAdult', 'ticketNumberChild', 'ticketNumberAcb', 'ticketNumberOlder']);
     var programDate = String(localStorageValues.programDate);
     var programTime = localStorageValues.programTime;
     var programBackDate = String(localStorageValues.programBackDate);
@@ -20,6 +20,10 @@ async function GameMain() {
     var selectDestinationStationVal = localStorageValues.selectDestinationStationVal;
     var carNum = localStorageValues.carNum;
     var carBackNum = localStorageValues.carBackNum;
+    var ticketNumberAdult = localStorageValues.ticketNumberAdult;
+    var ticketNumberChild = localStorageValues.ticketNumberChild;
+    var ticketNumberAcb = localStorageValues.ticketNumberAcb;
+    var ticketNumberOlder = localStorageValues.ticketNumberOlder;
 
     if (programOnOff) {
         let target = false;
@@ -150,6 +154,7 @@ async function GameMain() {
                 let hasChosen = false;
                 //let toTimeInputField = getElementByXpath(`//div[@class="form-group" and ./label[text()="出發日期"]]`);
                 let flatpickr = getElementByXpath(`//div[contains(@class, "flatpickr-calendar")]`);
+                let currMonth = getElementsByXpath(`//span[@class="cur-month"]`);
                 if (flatpickr) {
                     let datePickrsTo = getElementsByXpath(`//div[contains(@class, "flatpickr-calendar")]//span[@aria-label="${formatDateToAriaLabel(programDate)}" and not(contains(@class, "hidden"))]`);
                     if (datePickrsTo.length > 0) {
@@ -172,7 +177,8 @@ async function GameMain() {
                     } else {
                         proc = '';
                         console.log(`沒有媒合到任何可以訂購的日期(1): ${formatDateToAriaLabel(programDate)}`);
-                        location.reload();
+                        // location.reload();
+                        // alert(`沒有媒合到任何可以訂購的日期(1): ${formatDateToAriaLabel(programDate)}`);
                     }
                 }
                 // 直接 input 提供輸入
@@ -183,6 +189,8 @@ async function GameMain() {
                     hasChosen = true;
                 }
                 if (hasChosen) {
+                    toTimeInputField = getElementByXpath(`//input[@id="toTimeInputField"]`);
+
                     if (timeTrainNumSelectVal == '1') {
                         proc = 'TO_TIME';
                     } else {
@@ -257,25 +265,68 @@ async function GameMain() {
                     proc = 'TICKET_AMOUNT';
                 }
             } else if (proc == 'TICKET_AMOUNT') {
-                let selectTicketAmount = getElementByXpath(`//div[./label[text()="全票"]]/select`);
-                if (selectTicketAmount) {
-                    if (selectTicketAmount.options[selectTicketAmount.selectedIndex].textContent !== '2') {
-                        let option = Array.from(selectTicketAmount.options).find(option => option.text === '2');
-                        if (option) {
-                            option.selected = true;
-                            selectTicketAmount.dispatchEvent(new Event('change'));
+                // 全票
+                if (ticketNumberAdult !== "0") {
+                    let selectTicketAmount = getElementByXpath(`//div[./label[text()="全票"]]/select`);
+                    if (selectTicketAmount) {
+                        if (selectTicketAmount.options[selectTicketAmount.selectedIndex].textContent !== String(ticketNumberAdult)) {
+                            let option = Array.from(selectTicketAmount.options).find(option => option.text === String(ticketNumberAdult));
+                            if (option) {
+                                option.selected = true;
+                                selectTicketAmount.dispatchEvent(new Event('change'));
+                            }
                         }
                     }
-                    proc = 'CLICK_SUBMIT';
                 }
+                // 孩童票
+                if (ticketNumberChild !== "0") {
+                    let selectTicketAmount = getElementByXpath(`//div[./label[text()="孩童票"]]/select`);
+                    if (selectTicketAmount) {
+                        if (selectTicketAmount.options[selectTicketAmount.selectedIndex].textContent !== String(ticketNumberChild)) {
+                            let option = Array.from(selectTicketAmount.options).find(option => option.text === String(ticketNumberChild));
+                            if (option) {
+                                option.selected = true;
+                                selectTicketAmount.dispatchEvent(new Event('change'));
+                            }
+                        }
+                    }
+                }
+                // 愛心票
+                if (ticketNumberAcb !== "0") {
+                    let selectTicketAmount = getElementByXpath(`//div[./label[text()="愛心票"]]/select`);
+                    if (selectTicketAmount) {
+                        if (selectTicketAmount.options[selectTicketAmount.selectedIndex].textContent !== String(ticketNumberAcb)) {
+                            let option = Array.from(selectTicketAmount.options).find(option => option.text === String(ticketNumberAcb));
+                            if (option) {
+                                option.selected = true;
+                                selectTicketAmount.dispatchEvent(new Event('change'));
+                            }
+                        }
+                    }
+                }
+                // 敬老票
+                if (ticketNumberOlder !== "0") {
+                    let selectTicketAmount = getElementByXpath(`//div[./label[text()="敬老票"]]/select`);
+                    if (selectTicketAmount) {
+                        if (selectTicketAmount.options[selectTicketAmount.selectedIndex].textContent !== String(ticketNumberOlder)) {
+                            let option = Array.from(selectTicketAmount.options).find(option => option.text === String(ticketNumberOlder));
+                            if (option) {
+                                option.selected = true;
+                                selectTicketAmount.dispatchEvent(new Event('change'));
+                            }
+                        }
+                    }
+                }
+                proc = 'CLICK_SUBMIT';
             } else if (proc == 'CLICK_SUBMIT') {
                 let inputSecCode = getElementByXpath(`//input[@id="securityCode"]`);
                 let btnSubmit = getElementByXpath(`//input[@id="SubmitButton"]`);
                 if (btnSubmit && inputSecCode) {
                     if (inputSecCode.value.length == 4 || inputSecCode.value.length == 5) {
                         proc = '';
-                        btnSubmit.click();
+                        //btnSubmit.click();
                         //alert(`btnSubmit.click();`)
+                        btnSubmit.focus();
                     }
                 }
                 //console.log(`CLICK_SUBMIT`);

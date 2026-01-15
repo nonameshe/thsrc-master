@@ -1,7 +1,7 @@
 async function Wicket() {
     var localStorageValues = await getLocalStorageValues([
         'programDate', 'programTime', 'programTime2', 'programBackDate', 'programBackTime', 'programOnOff', 'timeDiff', 'startTimeCbx', 'startTime', 'timeTrainNumSelectVal', 'typesoftripSelectVal', 'trainGroupSelectVal', 'seatGroupSelectVal',
-        'selectStartStationVal', 'selectDestinationStationVal', 'carNum', 'carBackNum', 'idNo', 'phoneNum', 'emailAddr']);
+        'selectStartStationVal', 'selectDestinationStationVal', 'carNum', 'carBackNum', 'idNo', 'phoneNum', 'emailAddr', 'ticketNumberAdult', 'ticketNumberChild', 'ticketNumberAcb', 'ticketNumberOlder', 'olderIds']);
     var programDate = String(localStorageValues.programDate);
     var programTime = localStorageValues.programTime;
     var programTime2 = localStorageValues.programTime2;
@@ -22,6 +22,11 @@ async function Wicket() {
     var idNo = localStorageValues.idNo;
     var phoneNum = localStorageValues.phoneNum;
     var emailAddr = localStorageValues.emailAddr;
+    var ticketNumberAdult = localStorageValues.ticketNumberAdult;
+    var ticketNumberChild = localStorageValues.ticketNumberChild;
+    var ticketNumberAcb = localStorageValues.ticketNumberAcb;
+    var ticketNumberOlder = localStorageValues.ticketNumberOlder;
+    var olderIds = localStorageValues.olderIds;
 
     if (programOnOff) {
         let target = false;
@@ -141,8 +146,26 @@ async function Wicket() {
                             agreeTerm.checked = true;
                             agreeTerm.dispatchEvent(new Event('change'));
                         }
-                        proc = 'CLICK_BTN';
+                        proc = 'SPECIAL_DATA_KEYIN';
                     }
+                } else if (proc == 'SPECIAL_DATA_KEYIN') {
+                    // 過濾特殊身分需要輸入資料的環節
+                    // 敬老票 (填寫身分證號)
+                    if (ticketNumberOlder !== "0") {
+                        let fields = getElementsByXpath(`//div[./h2[text()="乘客資訊"]]//div[./label/span[text()="敬老票"]]//input[@placeholder="身分證字號"]`);
+                        let ids = olderIds.split(',');
+                        for (let i = 0; i < fields.length; i++) {
+                            let field = fields[i];
+                            if (i + 1 <= ids.length) {
+                                field.value = String(ids[i]).trim();
+                                field.dispatchEvent(new Event('change'));
+                            } else {
+                                console.log(`已填寫 ${i} 個敬老票的身分證號。`);
+                                break;
+                            }
+                        }
+                    }
+                    proc = 'CLICK_BTN';
                 } else if (proc == 'CLICK_BTN') {
                     // 按下完成訂票按鈕
                     let finishBtn = getElementByXpath(`//input[@id="isSubmit"]`);

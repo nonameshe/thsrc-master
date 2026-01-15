@@ -34,6 +34,7 @@ function Save_options() {
     var idNo = document.getElementById('idNo').value;
     var phoneNum = document.getElementById('phoneNum').value;
     var emailAddr = document.getElementById('emailAddr').value;
+    var olderIds = document.getElementById('olderIds').value;
 
     browser.storage.local.set({
         startTimeCbx,
@@ -59,7 +60,8 @@ function Save_options() {
         carBackNum,
         idNo,
         phoneNum,
-        emailAddr
+        emailAddr,
+        olderIds
     }).then(() => {
         // Update status to let user know options were saved.
         var status = document.getElementById('status');
@@ -84,7 +86,10 @@ function restore_options() {
         programTime2: '00:00',
         programBackDate: '2024-01-01',
         programBackTime: '00:00',
-        ticketNumber: 0,
+        ticketNumberAdult: "0",
+        ticketNumberChild: "0",
+        ticketNumberAcb: "0",
+        ticketNumberOlder: "0",
         timeTrainNumSelectVal: '1',
         typesoftripSelectVal: '單程',
         trainGroupSelectVal: '標準車廂',
@@ -95,7 +100,8 @@ function restore_options() {
         carBackNum: '',
         idNo: '',
         phoneNum: '',
-        emailAddr: ''
+        emailAddr: '',
+        olderIds: ''
     }).then(items => {
         console.log(items);
         document.getElementById('copyrightYear').textContent = String(new Date().getFullYear());
@@ -123,6 +129,7 @@ function restore_options() {
         document.getElementById('idNo').value = items.idNo;
         document.getElementById('phoneNum').value = items.phoneNum;
         document.getElementById('emailAddr').value = items.emailAddr;
+        document.getElementById('olderIds').value = items.olderIds;
 
         var timeSelector = document.getElementById('timeSelector');
         var trainSelector = document.getElementById('trainSelector');

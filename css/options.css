@@ -1,0 +1,21 @@
+
+body {
+    margin: 36px;
+}
+
+#sellingTable {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+.title, .items {
+    border: 1px solid black;
+    border-collapse: collapse;
+    background-color: #dee7f3;
+}
+
+.column {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+

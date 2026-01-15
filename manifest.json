@@ -1,0 +1,32 @@
+{
+  "name": "THSRC Support",
+  "description": "台灣高鐵輔助應用",
+  "version": "1.0.0",
+  "permissions": [ "activeTab", "storage" ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "台灣高鐵輔助",
+    "default_locale": "en",
+    "default_icon": "assets/favicon.png"
+  },
+  "host_permissions": [
+    "http://maxbot.dropboxlike.com:16888/*",
+    "http://127.0.0.1:16888/*"
+  ],
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [ "https://irs.thsrc.com.tw/IMINT", "https://irs.thsrc.com.tw/IMINT/", "https://irs.thsrc.com.tw/IMINT/?locale=tw" ],
+      "run_at": "document_end",
+      "js": [ "jquery.min.js", "js/mainPage.js", "js/ocr.js" ]
+    },
+    {
+      "matches": [ "https://irs.thsrc.com.tw/IMINT/?wicket:*" ],
+      "run_at": "document_end",
+      "js": [ "jquery.min.js", "js/wicket.js" ]
+    }
+  ],
+  "manifest_version": 3
+}

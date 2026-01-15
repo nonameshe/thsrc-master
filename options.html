@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Extension Options</title>
+    <style>
+
+        input[type=checkbox] {
+            transform: scale(1.5);
+        }
+
+        label {
+            font-size: 14px;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/options.css" />
+</head>
+<body>
+    <h2>
+        台灣高鐵輔助訂票應用設定頁 <span id="ver"></span>
+    </h2>
+    <hr>
+    <div>
+        <table style="line-height:40px;">
+            <tr>
+                <td>
+                    <input type="checkbox" id="programOnOff" class='option' />
+                    <label for="programOnOff"> 開啟/關閉</label>
+                </td>
+                <td>
+                    <input type="checkbox" id="startTimeCbx" class='option' />
+                    <label for="startTimeCbx"> 自動倒數 </label>
+                    <input id="startTime" type="time" step="1" />
+                </td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="timeTrainNumSelector">搜尋方式</label>
+                    <select id="timeTrainNumSelector">
+                        <option value="1">選時間</option>
+                        <option value="2">選車次</option>
+                    </select>
+                </td>
+                <td id="timeSelector" class="selector">
+                    <label for="programDate">去程乘車日期時間</label>
+                    <input type="date" id="programDate">
+                    <input type="time" id="programTime">～
+                    <input type="time" id="programTime2">
+                    <label for="programBackDate">回程乘車日期時間</label>
+                    <input type="date" id="programBackDate">
+                    <input type="time" id="programBackTime">
+                </td>
+                <td id="trainSelector" class="selector" style="display: none;">
+                    <label for="carNum">請輸入去程車次</label>
+                    <input type="text" id="carNum">
+                    <label for="carBackNum">請輸入回程車次</label>
+                    <input type="text" id="carBackNum">
+                </td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="typesoftripSelector">車段選擇</label>
+                    <select id="typesoftripSelector">
+                        <option selected="selected" value="單程">單程</option>
+                        <option value="去回程">去回程</option>
+                    </select>
+                </td>
+                <td>
+                    <label for="trainGroupSelector">車廂種類</label>
+                    <select id="trainGroupSelector">
+                        <option selected="selected" value="標準車廂對號座">標準車廂對號座</option>
+                        <option value="商務車廂對號座">商務車廂對號座</option>
+                    </select>
+                </td>
+                <td>
+                    <label for="seatGroupSelector">座位偏好</label>
+                    <select id="seatGroupSelector">
+                        <option selected="selected" value="標準車廂">無座位偏好</option>
+                        <option value="靠窗優先">靠窗優先</option>
+                        <option value="走道優先">走道優先</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="selectStartStation">出發站</label>
+                    <select id="selectStartStation">
+                        <option selected="selected" value="">請選擇...</option>
+                        <option value="南港">南港</option>
+                        <option value="台北">台北</option>
+                        <option value="板橋">板橋</option>
+                        <option value="桃園">桃園</option>
+                        <option value="新竹">新竹</option>
+                        <option value="苗栗">苗栗</option>
+                        <option value="台中">台中</option>
+                        <option value="彰化">彰化</option>
+                        <option value="雲林">雲林</option>
+                        <option value="嘉義">嘉義</option>
+                        <option value="台南">台南</option>
+                        <option value="左營">左營</option>
+                    </select>
+                </td>
+                <td>
+                    <label for="selectDestinationStation">抵達站</label>
+                    <select id="selectDestinationStation">
+                        <option selected="selected" value="">請選擇...</option>
+                        <option value="南港">南港</option>
+                        <option value="台北">台北</option>
+                        <option value="板橋">板橋</option>
+                        <option value="桃園">桃園</option>
+                        <option value="新竹">新竹</option>
+                        <option value="苗栗">苗栗</option>
+                        <option value="台中">台中</option>
+                        <option value="彰化">彰化</option>
+                        <option value="雲林">雲林</option>
+                        <option value="嘉義">嘉義</option>
+                        <option value="台南">台南</option>
+                        <option value="左營">左營</option>
+                    </select>
+                </td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>
+                    <input type="checkbox" id="autoCaptcha" class='option' />
+                    <label for="autoCaptcha"> 自動辨識驗證碼</label>
+                </td>
+                <td>
+                    <input type="checkbox" id="programAuto" class='option' />
+                    <label for="programAuto">自動點選節目</label>
+                </td>
+                <td>
+                </td>
+            </tr>
+        </table>
+        <div style="display:inline-block">
+            <div style="display:inline-block;margin-right:20px;float: left;">
+                <table style="border-collapse: collapse">
+                    <tr>
+                        <td>
+                            <label>張數選擇 :</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>全票 :</label>
+                            <select id="ticketNumberAdult">
+                                <option value="0">最大張數</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>孩童 :</label>
+                            <select id="ticketNumberChild">
+                                <option value="0">最大張數</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>愛心 :</label>
+                            <select id="ticketNumberAcb">
+                                <option value="0">最大張數</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>敬老 :</label>
+                            <select id="ticketNumberOlder">
+                                <option value="0">最大張數</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="idNo">身分證號 :</label>
+                            <input type="text" id="idNo">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="phoneNum">聯絡電話 :</label>
+                            <input type="text" id="phoneNum">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="emailAddr">電子郵件 :</label>
+                            <input type="text" id="emailAddr">
+                        </td>
+                    </tr>
+                </table>
+                <br>
+                <hr>
+                <br />
+                <table>
+                    <tr>
+                        <td>
+                            <div id="status"></div>
+                        </td>
+                        <td>
+                            <div id="refreshStatus"></div>
+                        </td>
+                        <td>
+                            <div id="resetDashboardStatus"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <button id="save" style="width:140px;height:50px;font-size:20px;">
+                                <b>儲存</b>
+                            </button>
+                        </td>
+                        <td>
+                            <button id="refreshThisPage" style="width:140px;height:50px;font-size:20px;">
+                                <b>重整此頁面</b>
+                            </button>
+                        </td>
+                        <!--<td>
+                            <button id="clearCaptureArea" style="width:140px;height:50px;font-size:20px;">
+                                <b>清除銷售表</b>
+                            </button>
+                        </td>-->
+                    </tr>
+                    <tr>
+                        <td>
+                            <label style="color:grey">Copyright © <label id="copyrightYear"></label> Mr.JH. All rights reserved. </label>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div id="sellingDashboard" style="display:inline-block;float: none;"></div>
+        </div>
+        <br>
+    </div>
+    <script src="browser-polyfill.min.js"></script>
+    <script src="options.js" charset="utf-8"></script>
+</body>
+</html>
